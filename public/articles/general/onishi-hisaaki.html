@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>先生図鑑 大西永昭 教授</title>
+    <link rel="stylesheet" href="../../css/teacher-header.css">
+    <link rel="icon" href="/sensei-zukan/images/others/sensei-zukan-icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/sensei-zukan/images/others/sensei-zukan-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="teacher-header.css">
+    <style>
+        /* Base Styles */
+        /* Base Styles - 人文科学科（大西先生）配色 */
+    :root {
+    --bg-color: #f8fafc;
+    --text-main: #2d3436;
+    --text-muted: #64748b;
+    --primary-color: #94a3b8; /* 図鑑カード上部の落ち着いたスレートブルー */
+    --accent-color: #475569; /* グラデーション＆文字用の深いスレート */
+    --student-bubble-bg: #ffffff;
+    --student-border: #e2e8f0;
+    --teacher-bubble-bg: #f1f5f9; /* ごく淡いブルーグレー */
+    --teacher-border: #cbd5e1; /* 落ち着いたスレート枠線 */
+    --marker-color: rgba(100, 116, 139, 0.22); /* マーカー用の透過グレー */
+    }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SNS Style Profile Card --- */
+        .profile-container {
+            max-width: 1000px;
+            margin: 1rem auto;
+            padding: 0 0.5rem;
+        }
+
+        .sns-profile-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+        }
+
+        .cover-photo {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        }
+
+        .profile-main {
+            padding: 0 2rem 2rem;
+            position: relative;
+            margin-top: -50px;
+        }
+
+        .profile-top-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .profile-icon-wrap {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: white;
+            padding: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+            .profile-icon-wrap img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center top;
+            }
+
+        .profile-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-bottom: 5px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--text-main);
+            min-width: 90px;
+            font-size: 1.1rem;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+    .info-tag {
+     padding: 0.3rem 0.9rem;
+     border-radius: 6px;
+     font-weight: 500;
+     font-size: 1rem;
+     background: rgba(100, 116, 139, 0.1);
+     color: var(--accent-color);
+     border: 1px solid rgba(100, 116, 139, 0.28);
+     transition: all 0.2s;
+    }
+
+    .info-tag:hover {
+     background: rgba(100, 116, 139, 0.18);
+     color: var(--text-main);
+    }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .profile-names h1 {
+            font-family: 'Shippori Mincho', serif;
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-names .handle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            display: block;
+        }
+
+        .profile-bio {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #475569;
+        }
+
+        /* --- Article Style Interview Section --- */
+        .article-container {
+            max-width: 950px;
+            margin: 1rem auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .qa-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+            .message.teacher {
+                flex-direction: row-reverse;
+            }
+
+        .avatar-box {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+            .avatar-box img {
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                border: 2px solid white;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+                object-fit: cover;
+                object-position: center top;
+            }
+
+        .avatar-label {
+            display: block;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        .bubble {
+            position: relative;
+            padding: 1.25rem 1.75rem;
+            border-radius: 28px;
+            font-size: 1rem;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            max-width: 80%;
+        }
+
+        .student .bubble {
+            border: 1px solid var(--student-border);
+            border-top-left-radius: 4px;
+            border-bottom-left-radius: 28px;
+            margin-left: 0;
+            max-width: 100%;
+            font-weight: 700;
+        }
+
+        .student-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .teacher .bubble {
+            background-color: var(--teacher-bubble-bg);
+            border: 1px solid var(--teacher-border);
+            border-top-right-radius: 4px;
+            border-bottom-right-radius: 28px;
+        }
+
+        .bubble-image-slot {
+            margin-top: 1rem;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+            .bubble-image-slot .img-placeholder {
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                background: #eef2f6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--text-muted);
+                font-size: 0.8rem;
+                font-weight: 500;
+            }
+
+        .bubble-image-caption {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: #fff;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .clickable-answer {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .clickable-answer:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            }
+
+        .answer-content {
+            display: none;
+            margin-top: 0.5rem;
+            font-weight: 400;
+        }
+
+        .dots {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .is-opened {
+            cursor: default !important;
+        }
+
+            .is-opened .answer-content {
+                display: block;
+                animation: fadeIn 0.5s ease;
+            }
+
+            .is-opened .dots {
+                display: none;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(transparent 60%, var(--marker-color) 60%);
+            font-weight: 700;
+        }
+
+        .article-footer {
+            max-width: 950px;
+            margin: 0 auto 4rem;
+            padding: 2rem 1rem;
+            border-top: 1px solid #e2e8f0;
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 640px) {
+            .search-input {
+                font-size: 0.9rem;
+                padding: 10px 16px 10px 42px;
+            }
+
+            .search-icon {
+                width: 16px;
+                height: 16px;
+                left: 14px;
+            }
+
+            .profile-top-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .profile-names h1 {
+                font-size: 1.6rem;
+            }
+
+            .profile-main {
+                text-align: left;
+            }
+
+            .message {
+                gap: 0.8rem;
+            }
+
+            .bubble {
+                max-width: 100%;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+
+        .bubble-image-slot img {
+            width: 50%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-container">
+            <a href="/sensei-zukan/" class="nav-logo-area">
+                <img src="/sensei-zukan/images/others/sensei-zukan-logo.png" alt="先生図鑑" class="nav-logo">
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="メニュー開閉">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav-links" id="navLinks">
+                <a href="/sensei-zukan/" class="nav-item"><img src="/sensei-zukan/images/others/returning-icon.png" alt="トップページに戻る"
+                        class="nav-matching-icon">トップページに戻る</a>
+                <a href="/sensei-zukan/about-us.html" class="nav-item"><img src="/sensei-zukan/images/others/about-us-icon.png" alt="先生図鑑とは" class="nav-matching-icon">先生図鑑とは</a>
+                <a href="/sensei-zukan/" class="nav-item active" id="navTeacherIntro"><img src="/sensei-zukan/images/others/teachers-icon.png" alt="先生紹介" class="nav-matching-icon">先生紹介</a>
+                <a href="https://www.matsue-ct.ac.jp/" class="nav-item"><img src="/sensei-zukan/images/others/home-icon.png" alt="ホームページ" class="nav-home-icon">ホームページ</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <header class="sns-profile-card">
+            <div class="cover-photo"></div>
+            <div class="profile-main">
+                <div class="profile-top-row">
+                    <div class="profile-icon-wrap">
+                        <img src="/sensei-zukan/images/others/teacher-icon.png" alt="高見教授">
+                    </div>
+                    <div class="profile-actions">
+                        <a href="/sensei-zukan/"
+                           class="btn btn-secondary"
+                           style="text-decoration: none; display: inline-block; line-height: 1.2; vertical-align: middle;">先生図鑑 005</a>
+                    </div>
+                </div>
+
+                <div class="profile-names">
+                    <h1>大西永昭 / 教授</h1>
+                    <span class="handle">Dr. Hisaaki Onishi / 大西研究室</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">学科</span>
+                    <div class="tag-container">
+                        <span class="info-tag">#人文科学科</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">教科内容</span>
+                    <div class="tag-container">
+                        <span class="info-tag">#現代文</span>
+                        <span class="info-tag">#古典</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">研究分野</span>
+                    <div class="tag-container">
+                        <span class="info-tag">#日本近代文学</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <main class="article-container">
+        <div class="qa-list">
+
+            <!-- 質問1 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    先生が取り組まれている研究について教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        今やっている研究は、ゲーム文学研究と呼んでいます。
+                        一言で言うと、「ゲームがなければ生まれてこなかったであろう作品や表現」をゲーム文学と定義して、それを分析・考察する文学研究です。
+                        <br>
+                        なぜこういった研究を始めたかというと、時代を問わず小説家などの表現者は、その時代の文化やメディアから強い影響を受けて作品を作ります。
+                        現代において、特に若い世代の作家がゲームからの影響を一切受けずに生きることは難しいはずです。
+                        しかし、従来の文学研究者の多くはゲームに詳しくないため、作品の中に描かれているゲーム由来の表現や背景が読み解けず、解釈にズレや空白が生まれてしまいます。
+                        私の研究は、そうした空白を埋めていこうとする試みでもあります。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問2 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    ゲーム文学研究のルーツについて教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        元々私は、芥川龍之介を研究していました。
+                        芥川は、「羅生門」や「鼻」など、短編小説を中心に執筆した作家として知られています。その背景には、短編が得意だったことに加え、当時の作品の発表媒体が雑誌や新聞であったことにも大きく関係しています。
+                        こうした媒体には掲載できる分量に制約があり、それが作品のか長さや構成にも影響を与えていました。このことから私は、作品の形態は、それを載せるメディアの特性によって左右されるのだと考え、「メディアと創作物がどのように関係しているのか」という視点で研究を進めていきました。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問3 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    ゲーム文学研究の具体例について教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        ゲーム文学研究では、ゲームから受けた影響が、小説の言葉遣いや物語の仕組みにどのように表れているかを分析します。
+                        例えば、日常会話で使われる「NPCみたいだね」「テトリスのようにぴったりはまった」といったゲーム由来の表現は、小説にも登場します。
+                        金原ひとみさんの作品にもゲームに関する比喩や話題が見られ、登場人物や状況の描写にゲーム文化が入り込んでいることが分かります。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問4 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    文学の道に進んだルーツについて教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        母親が本を読む人だったこともあり、物心がついた頃には自然と読書をするようになっていました。
+                        休日に朝から図書館へ行き、閉館時間まで本を読んで過ごすこともありました。
+                        さまざまなジャンルの本を手当たり次第に読む中で、わからないことや気になることを深く考えるために論文を書く、というのが文学研究の面白いところです。
+                        <br>
+                        荒俣宏の『帝都物語』を高校生の頃よく読んでいて、作品の中に幸田露伴や三島由紀夫といった実在の作家が登場するところが好きでした。
+                        それが今の近代文学の研究に繋がっているように思います。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問5 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    教員になったきっかけを教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        親から「文学だけじゃ食べていけない」と言われ、文学を専門としながら働けるよう、小・中・高校の教員免許を取得しました。
+                        教育実習で幼稚園の子どもたちに教えたこともあれば、大学や夜間中学で教えた経験もあります。
+                        非常勤講師などを経て、大学卒業後、初めて就職したのが松江高専でした。
+                        <br>
+                        もともとは小学校の教員を目指していましたが、教員採用試験で卒業研究について質問され、話したところ面接官から「君は小学校に向いていない」と言われ、不合格になりました。
+                        その後改めて進路を考え、大学院に進学しました。
+                        就職活動の時期に先輩から「高専はけっこういいよ」と聞いたことが、高専への就職を考えるきっかけになり、ちょうどそのタイミングで松江高専の教員募集が出ていたため、応募することにしました。
+                        もし高専に就職していなければ、今取り組んでいるゲーム文学というジャンルの研究をすることもなかったと思います。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問6 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    教員としてのやりがいを教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        高専だと5~7年という長い期間で一人の学生と関わることができて、
+                        ついこの前まで中学生の幼さがあった子が、
+                        一人の立派な大人として卒業していく姿がみられるというのは高専教員の特権だと思いますね。
+                        <br>
+                        もともと担任の学級運営みたいなのも嫌いではなくて、
+                        小中高の先生的なこともやりながら研究もやりながらという、大学だとそんなことないと思うのでやっぱり大変ではありますが、
+                        両方のことができる教育現場ということでは私には向いていたのかなと思います。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問7 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    学生主事（取材当時）としてやりがいについて教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        松江高専の学生たちが気持ちよく学生生活をおくれるような環境づくり。これを円滑に進めていくというのが学生主事の主な仕事です。
+                        例えば、学校で嫌な思いをしている学生や学校の平和を乱すようなが人にそれぞれ適切な指導をしていくというものです。
+                        <br>
+                        全国の高専の上にある高専機構との連絡役というのも学生主事の仕事です。
+                        やっぱり松江高専の中で問題が起きたときに一番前に出て対応しなきゃいけないのは学生主事だろうし、
+                        それでまずいことになったらその責任をおう立場になるんだろうというのも思っています。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 質問8 -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    会話の中で心掛けていることを教えてください。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        自分が言いたいことをそのまま言っても相手には多分伝わらないと思うので、
+                        自分の言いたいことを10%か20%くらいにしたうえで後の残りは話を聞いている相手の興味関心を引けるような、
+                        例え話であるとか流行とか、目を引くような話の中にそれを紛れ込ませます。
+                        これは論文を書くときも同じで何か相手にお土産を持って帰って欲しくて。
+                        私が書きたいこと言いたいことに関心がなくても、何か普遍的な知識を得ることができるような書き方、
+                        話し方を普段から気を付けています。
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    高専生へのメッセージをお願いします。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        入ってしまったものは仕方がありません。
+                        松江高専の先生は無理難題を突き付けている訳ではないと思うので、
+                        苦手なことがあってもちゃんと頑張れば乗り越えられるはずです。
+                        「嫌い」という気持ちが先に出すぎると、
+                        本当はできることでもちゃんと取り組めずに実力を出しきることができなくなってしまいます。
+                        自分の好き嫌いは置いておいて、目の前のことにはちゃんと取り組むことが大事です。
+                    </div>
+                </div>
+            </div>
+
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    中学生へのメッセージをお願いします。
+                </div>
+            </div>
+
+            <div class="message teacher">
+                <div class="avatar-box">
+                    <img src="/sensei-zukan/images/others/teacher-icon.png" alt="大西先生">
+                    <span class="avatar-label">大西先生</span>
+                </div>
+                <div class="bubble clickable-answer">
+                    <span class="dots">（先生の回答を見る）</span>
+                    <div class="answer-content">
+                        高校生になる前に、自分の先の未来についてよく考えておくことをおすすめします。
+                        自分が本当に好きな物事は何なのかを見極めて、自分に向いてることや自分がやりたいことをちゃんと考えてから進路を選ぶと良いと思います。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最後のまとめ（感想） -->
+            <div class="message student">
+                <div class="bubble">
+                    <span class="student-label">学生</span>
+                    私たちにとって、一般科目の先生にインタビューするのは大西先生が初めてでした。
+                    専門科目の先生とはまた違った視点から高専の学生を見ておられる大西先生のお話を聞くことができ、とても楽しかったです。
+                    また、「ゲーム文学」という研究テーマも印象的でした。高専の教員として働くことが、ご自身の研究内容にも直接影響しているという点は、とても興味深く感じました。
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="article-footer">
+        <p>記事作成日：2026年12月24日</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const deptDropdown = document.getElementById('deptDropdown');
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('open');
+                navLinks.classList.toggle('open');
+            });
+
+            navLinks.querySelectorAll('a[href]:not([href="#"])').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('open');
+                    navLinks.classList.remove('open');
+                    deptDropdown?.classList.remove('open');
+                });
+            });
+        }
+
+        if (deptDropdown) {
+            deptDropdown.querySelector('.nav-item').addEventListener('click', event => {
+                if (window.innerWidth <= 1024) {
+                    event.stopPropagation();
+                    deptDropdown.classList.toggle('open');
+                }
+            });
+        }
+
+        document.querySelectorAll('.clickable-answer').forEach(bubble => {
+            bubble.addEventListener('click', function () {
+                if (!this.classList.contains('is-opened')) {
+                    this.classList.add('is-opened');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
